@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VehicleCare | Premium Portal</title>
+    <!-- Flask Dynamic CSS Route -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- AUTH SCREEN (Handles Login & Signup toggle) -->
+    <section id="login-screen" class="login-fullscreen">
+        
+        <!-- SIGN IN CARD -->
+        <div class="login-card" id="signin-card">
+            <div class="login-header">
+                <div class="logo-login">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <span>VEHICLE<span>CARE</span></span>
+                </div>
+                <h2>Welcome Back</h2>
+                <p>Log in to access your dashboard and active bookings.</p>
+            </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="mechanic@vehiclecare.com" required>
+                </div>
+                <div class="form-group">
+                    <div class="password-label-row">
+                        <label for="login-password">Password</label>
+                        <a href="#" class="forgot-password">Forgot?</a>
+                    </div>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Keep me signed in
+                    </label>
+                </div>
+                <button type="submit" class="btn-submit">Sign In & Access Portal</button>
+            </form>
+            <p class="toggle-auth-text">Don't have an account? <a href="#" onclick="toggleAuth(event, 'signup')">Sign Up here</a></p>
+        </div>
+
+        <!-- SIGN UP CARD (Initially Hidden) -->
+        <div class="login-card" id="signup-card" style="display: none;">
+            <div class="login-header">
+                <div class="logo-login">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <span>VEHICLE<span>CARE</span></span>
+                </div>
+                <h2>Create Account</h2>
+                <p>Register an account to book and manage appointments.</p>
+            </div>
+            <form class="login-form" onsubmit="handleSignUp(event)">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" placeholder="mechanic@vehiclecare.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+            <p class="toggle-auth-text">Already have an account? <a href="#" onclick="toggleAuth(event, 'signin')">Sign In here</a></p>
+        </div>
+
+    </section>
+
+    <!-- MAIN APP SCREEN -->
+    <div id="main-application" style="display: none;">
+        
+        <header>
+            <div class="navbar container">
+                <div class="logo">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <span>VEHICLE<span>CARE</span></span>
+                </div>
+                <nav>
+                    <a href="#home" class="active">HOME</a>
+                    <a href="#services">SERVICES</a>
+                    <a href="#booking" class="btn-nav">BOOK NOW</a>
+                    <a href="#" onclick="handleLogout(event)" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> LOGOUT</a>
+                </nav>
+            </div>
+        </header>
+
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content container">
+                <h1>Elite Auto Care, <br><span>Zero Hassle.</span></h1>
+                <p>Experience dealership-level automotive servicing from the comfort of your home. Precision tuning, detailing, and diagnostics handled by certified master technicians.</p>
+                <div class="hero-cta">
+                    <a href="#booking" class="btn-primary">Schedule Booking</a>
+                    <a href="#services" class="btn-secondary">Explore Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services container">
+            <div class="section-header">
+                <h2>Our Premium Services</h2>
+                <p>Select the care package your vehicle deserves</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-oil-can"></i></div>
+                    <h3>Maintenance Plus</h3>
+                    <p>Synthetic oil change, filter replacement, fluid top-offs, and a comprehensive 50-point safety inspection.</p>
+                </div>
+                <div class="service-card highlighted">
+                    <div class="icon-wrapper"><i class="fa-solid fa-car-battery"></i></div>
+                    <h3>Master Diagnostics</h3>
+                    <p>Advanced ECU scanning, electrical system analysis, and real-time performance diagnostics.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-sparkles"></i></div>
+                    <h3>Detailing & Protection</h3>
+                    <p>Multi-stage paint correction, premium ceramic coating, and deep interior steam sanitization.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="booking-section">
+            <div class="container">
+                <div class="booking-wrapper">
+                    <div class="booking-info">
+                        <h2>Ready to book <br>your service?</h2>
+                        <p>Fill out the form to secure your time slot. Our team will review your request and send a confirmation via email within 15 minutes.</p>
+                        <div class="info-item">
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <h4>Operating Hours</h4>
+                                <p>Mon - Sat: 8:00 AM - 7:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <h4>Service Guarantee</h4>
+                                <p>All parts and labor backed by our 12-month warranty.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-card">
+                        <form class="booking-form" onsubmit="handleBooking(event)">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" placeholder="john@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" placeholder="(555) 000-0000" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="vehicle">Vehicle Make & Model</label>
+                                    <input type="text" id="vehicle" placeholder="e.g., 2024 BMW M4" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="service-type">Select Service</label>
+                                    <select id="service-type" required>
+                                        <option value="" disabled selected>Choose a package</option>
+                                        <option value="maintenance">Maintenance Plus</option>
+                                        <option value="diagnostics">Master Diagnostics</option>
+                                        <option value="detailing">Detailing & Protection</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="date">Preferred Date</label>
+                                    <input type="date" id="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="time">Preferred Time Slot</label>
+                                    <select id="time" required>
+                                        <option value="" disabled selected>Select Time</option>
+                                        <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                                        <option value="afternoon">Afternoon (12:00 PM - 4:00 PM)</option>
+                                        <option value="evening">Evening (4:00 PM - 7:00 PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-submit">Confirm Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 VehicleCare Inc. Crafted for performance.</p>
+        </footer>
+    </div>
+
+    <!-- Flask Dynamic JS Route -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
